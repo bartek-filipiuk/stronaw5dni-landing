@@ -5,15 +5,6 @@
   const url = document.getElementById('url');
   if (url) reduce ? url.classList.add('is-prod') : setTimeout(() => url.classList.add('is-prod'), 1400);
 
-  // Ile zostało do zamknięcia zapisów (19.10.2026, 20:00 czasu PL = 18:00 UTC). Po terminie nic nie pokazujemy.
-  const left = document.getElementById('left');
-  const ms = Date.UTC(2026, 10, 9, 19, 0) - Date.now();
-  if (left && ms > 0) {
-    const d = Math.floor(ms / 864e5);
-    left.textContent = d >= 1 ? `zostało ${d} ${d === 1 ? 'dzień' : 'dni'}` : 'zapisy zamykają się dziś';
-    left.hidden = false;
-  }
-
   // Program: karta wdrożenia odhacza dzień, gdy jego opis przejdzie przez środek ekranu.
   const items = [...document.querySelectorAll('#dc-list li')];
   const pct = document.getElementById('dc-pct'), fill = document.getElementById('dc-fill');
